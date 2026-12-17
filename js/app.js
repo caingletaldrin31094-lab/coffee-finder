@@ -11,7 +11,8 @@
 
   // ---------- Theme (light / dark) ----------
   const root = document.documentElement;
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  // White is the default look; dark mode only when the visitor picks it.
+  const isDark = () => root.dataset.theme === 'dark';
   $('themeBtn').addEventListener('click', () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';
     try { localStorage.setItem('cf-theme', root.dataset.theme); } catch (e) {}
@@ -21,14 +22,13 @@
   // ---------- Map ----------
   const map = L.map('map', { zoomControl: true, scrollWheelZoom: false }).setView([12.3, 122.5], 6);
   // Free CARTO basemaps built on OpenStreetMap data. Light and dark versions.
-  const tileUrl = (dark) => `https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`;
+  const tileUrl = (dark) => `https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`;
   const tiles = L.tileLayer(tileUrl(isDark()), {
     maxZoom: 19, subdomains: 'abcd',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
   }).addTo(map);
   let outline;
   function setTiles() { tiles.setUrl(tileUrl(isDark())); if (outline) outline.setStyle(outline.options.style); }
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTiles);
 
   // Backup: if map tiles cannot load (offline, blocked), draw a simple outline of the Philippines.
   let tileErrors = 0, outlineShown = false;
@@ -36,10 +36,10 @@
     if (++tileErrors < 4 || outlineShown || !window.PH_OUTLINE) return;
     outlineShown = true;
     map.removeLayer(tiles);
-    outline = L.geoJSON(window.PH_OUTLINE, { interactive: false, style: () => ({ color: '#7a8f6e', weight: 1, fillColor: isDark() ? '#22362b' : '#f3f1e4', fillOpacity: 1 }) }).addTo(map);
+    outline = L.geoJSON(window.PH_OUTLINE, { interactive: false, style: () => ({ color: isDark() ? '#5a4535' : '#d8c8b8', weight: 1, fillColor: isDark() ? '#241b15' : '#ffffff', fillOpacity: 1 }) }).addTo(map);
   });
 
-  const cupIcon = '<svg viewBox="0 0 32 32" width="16" height="16"><path d="M7 12h15v7a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z" fill="currentColor"/><path d="M22 14h2a3 3 0 0 1 0 6h-2" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+  const cupIcon = '<svg width="18" height="18"><use href="#cup"/></svg>';
   const pinIcon = (active) => L.divIcon({ className: '', html: `<div class="pin${active ? ' active' : ''}">${cupIcon}</div>`, iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -32] });
 
   const directions = (c) => `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
@@ -57,7 +57,7 @@
     $('areaLabel').textContent = label;
     $('countLabel').textContent = `${list.length} café${list.length === 1 ? '' : 's'}`;
     $('cafeList').innerHTML = list.length
-      ? list.map((c) => `<button type="button" class="card" data-cafe="${esc(c.id)}"><h3>${esc(c.name)}</h3><p class="meta">${esc(c.city)} · ${esc(c.price)} · ${esc(c.hours)}</p><div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></button>`).join('')
+      ? list.map((c) => `<button type="button" class="card" data-cafe="${esc(c.id)}"><h3><svg width="22" height="22" aria-hidden="true"><use href="#cup"/></svg>${esc(c.name)}</h3><p class="meta">${esc(c.city)} · ${esc(c.price)} · ${esc(c.hours)}</p><div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></button>`).join('')
       : '<p class="empty">No cafés here yet. Try another area or search.</p>';
   }
 
@@ -125,6 +125,9 @@
 
   // ---------- Membership ----------
   $('notifyBtn').addEventListener('click', () => { $('notifyMsg').textContent = 'Thanks! Sign-up for updates arrives with accounts in a later version.'; });
+
+  // Loyalty card illustration: 8 stamps, 5 collected.
+  $('stamps').innerHTML = Array.from({ length: 8 }, (_, i) => `<span class="stamp${i < 5 ? ' on' : ''}"><svg><use href="#cup"/></svg></span>`).join('');
 
   // Start on Metro Manila, like the original site.
   selectArea('metro-manila');

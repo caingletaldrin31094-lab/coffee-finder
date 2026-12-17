@@ -18,6 +18,11 @@ No build step and no installs: these are plain files that any web host can serve
 
 Double-click `index.html` to open it in your browser. You need internet for the fonts and the map.
 
+## Live site
+
+Hosted free on GitHub Pages from the `main` branch: https://caingletaldrin31094-lab.github.io/coffee-finder/ (once Pages is turned on in Settings → Pages).
+Every change pushed to `main` goes live within a minute or two.
+
 ## Add or change a café
 
 Open `data/cafes.js`, copy one café entry, change the name, city, area, latitude/longitude, tags, hours and price, and save.
@@ -25,9 +30,13 @@ To get a café's latitude and longitude, right-click it in Google Maps and click
 
 All cafés in the file right now are **sample placeholders** (`"placeholder": true`). Replace them with real, verified cafés before launch.
 
+## Look
+
+White background with espresso brown, coffee bean dividers, cup icons and a loyalty stamp card. The moon button switches to a dark roast mode. Colours are at the top of `css/styles.css`.
+
 ## Map
 
-The map uses Leaflet with free CARTO basemaps built on OpenStreetMap data, so there's no Google Maps bill.
+The map uses Leaflet with free CARTO Positron basemaps built on OpenStreetMap data, so there's no Google Maps bill.
 For heavy traffic later, switch to a paid tile plan (e.g. CARTO, MapTiler or Stadia) by changing `tileUrl` in `js/app.js`.
 
 ## Roadmap
