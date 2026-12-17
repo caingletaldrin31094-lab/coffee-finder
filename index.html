@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Finder</title>
+<meta name="claude:search" content="Coffee Finder is a café finder website for the Philippines. Visitors search for a café, city or town, tap area chips like Baguio or Cebu, and see café pins on an interactive map with directions. Dark green and lime design with a light and dark mode, plus how it works and membership sections.">
+<meta name="description" content="Find good coffee across the Philippines. Search cafés by city or town and explore them on a map.">
+<script>
+  // Apply the saved theme before the page paints, so it never flashes.
+  try { var t = localStorage.getItem('cf-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--LEAFLET_CSS--><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><!--/LEAFLET_CSS-->
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Coffee Finder home">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><path d="M7 12h15v7a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z" fill="currentColor"/><path d="M22 14h2a3 3 0 0 1 0 6h-2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 4c-1.5 2 1.5 3 0 5M17 4c-1.5 2 1.5 3 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-name">coffee <b>finder</b></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode">
+      <svg class="sun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <a class="hide-sm" href="#discover">Discover</a>
+    <a class="hide-sm" href="#how">How it works</a>
+    <a class="hide-sm" href="#membership">Membership</a>
+    <a class="cta" href="#find">Find a café</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="find">
+    <div class="hero-text">
+      <p class="kicker"><span class="dot"></span> Explore the Philippines</p>
+      <h1>Good coffee.<br><span>More places.</span></h1>
+      <p class="lede">Find a café around the corner or plan your next coffee stop.</p>
+      <form class="search" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Café, city or town" aria-label="Search for a café, city or town" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <div class="chips" id="quickChips">
+        <button type="button" class="chip near" id="nearMe">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Near me
+        </button>
+        <button type="button" class="chip" data-area="baguio">Baguio</button>
+        <button type="button" class="chip" data-area="cebu">Cebu</button>
+        <button type="button" class="chip" data-area="davao">Davao</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="map-wrap">
+      <div id="map" aria-label="Map of cafés"></div>
+      <div class="map-foot"><span id="areaLabel">Metro Manila</span><span id="countLabel"></span></div>
+    </div>
+  </section>
+
+  <section class="band" id="discover">
+    <p class="kicker plain">Popular destinations</p>
+    <h2>Explore by area</h2>
+    <div class="chips areas" id="areaChips"></div>
+    <p class="hint">Choose an area to update the map. Tap a pin to explore a café and get directions.</p>
+    <div class="cards" id="cafeList"></div>
+    <p class="sample-note">Preview only: the cafés shown are sample placeholders, not real listings.</p>
+  </section>
+
+  <section class="band alt" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Search or pick an area</b><span>Type a café, city or town, or tap one of the areas we cover.</span></li>
+      <li><b>Browse the map</b><span>Every pin is a café. Tap one to see its hours, price range and what it’s good for.</span></li>
+      <li><b>Get there</b><span>Open directions in your maps app and enjoy your cup.</span></li>
+    </ol>
+  </section>
+
+  <section class="band" id="membership">
+    <h2>Membership</h2>
+    <p class="lede narrow">Coffee Finder is free to use. A paid plan for regulars is on the way.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">₱0</p>
+        <ul><li>Search cafés across the Philippines</li><li>Interactive map and directions</li><li>Light and dark mode</li></ul>
+      </div>
+      <div class="plan featured">
+        <h3>Coffee Finder Plus</h3>
+        <p class="price">Coming soon</p>
+        <ul><li>Save favourite cafés</li><li>Member perks at partner cafés</li><li>Early access to new areas</li></ul>
+        <button type="button" class="cta wide" id="notifyBtn">Notify me</button>
+        <p class="small" id="notifyMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year"></span> Coffee Finder</span>
+  <span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+</footer>
+
+<!--LEAFLET_JS--><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><!--/LEAFLET_JS-->
+<script src="assets/ph-outline.js"></script>
+<script src="data/cafes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
