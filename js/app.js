@@ -58,7 +58,7 @@
     $('countLabel').textContent = `${list.length} café${list.length === 1 ? '' : 's'}`;
     $('cafeList').innerHTML = list.length
       ? list.map((c) => `<button type="button" class="card" data-cafe="${esc(c.id)}"><h3><svg width="22" height="22" aria-hidden="true"><use href="#cup"/></svg>${esc(c.name)}</h3><p class="meta">${esc(c.city)} · ${esc(c.price)} · ${esc(c.hours)}</p><div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></button>`).join('')
-      : '<p class="empty">No cafés here yet. Try another area or search.</p>';
+      : '<p class="empty">No cafés here yet. We’re still brewing this list.</p>';
   }
 
   function selectArea(id, scroll) {
@@ -95,11 +95,11 @@
     const area = AREAS.find((a) => a.name.toLowerCase().includes(q));
     const hits = CAFES.filter((c) => [c.name, c.city, areaById[c.area]?.name, ...c.tags].join(' ').toLowerCase().includes(q));
     if (area && hits.every((c) => c.area === area.id)) return selectArea(area.id);
-    if (!hits.length) { $('status').textContent = `No cafés found for “${$('q').value.trim()}”. Try a city like Cebu or Baguio.`; return; }
+    if (!hits.length) { $('status').textContent = `No cafés match “${$('q').value.trim()}” yet. Try a city like Cebu or Baguio.`; return; }
     document.querySelectorAll('#areaChips .chip').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     map.flyToBounds(L.latLngBounds(hits.map((c) => [c.lat, c.lng])).pad(0.3), { maxZoom: 15, duration: 0.8 });
     showList(hits, `Results for “${$('q').value.trim()}”`);
-    $('status').textContent = `${hits.length} café${hits.length === 1 ? '' : 's'} found.`;
+    $('status').textContent = `${hits.length} café${hits.length === 1 ? '' : 's'} to try.`;
   });
 
   // ---------- Near me (GPS) ----------
@@ -111,20 +111,20 @@
   };
   $('nearMe').addEventListener('click', () => {
     if (!navigator.geolocation) { $('status').textContent = 'Your browser can’t share your location.'; return; }
-    $('status').textContent = 'Finding your location…';
+    $('status').textContent = 'Finding you…';
     navigator.geolocation.getCurrentPosition((pos) => {
       const me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       if (meMarker) map.removeLayer(meMarker);
       meMarker = L.marker([me.lat, me.lng], { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [18, 18] }), title: 'You are here' }).addTo(map);
       const near = CAFES.map((c) => ({ ...c, d: km(me, c) })).sort((a, b) => a.d - b.d).slice(0, 6);
       map.flyToBounds(L.latLngBounds([[me.lat, me.lng], ...near.slice(0, 3).map((c) => [c.lat, c.lng])]).pad(0.3), { maxZoom: 15, duration: 0.8 });
-      showList(near, 'Near you');
-      $('status').textContent = `Closest café is about ${near[0].d < 10 ? near[0].d.toFixed(1) : Math.round(near[0].d)} km away.`;
-    }, () => { $('status').textContent = 'Location is off. Allow location access, or pick an area instead.'; }, { enableHighAccuracy: true, timeout: 10000 });
+      showList(near, 'Close to you');
+      $('status').textContent = `Your closest cup is about ${near[0].d < 10 ? near[0].d.toFixed(1) : Math.round(near[0].d)} km away.`;
+    }, () => { $('status').textContent = 'We can’t see your location. Turn it on, or pick a place below.'; }, { enableHighAccuracy: true, timeout: 10000 });
   });
 
   // ---------- Membership ----------
-  $('notifyBtn').addEventListener('click', () => { $('notifyMsg').textContent = 'Thanks! Sign-up for updates arrives with accounts in a later version.'; });
+  $('notifyBtn').addEventListener('click', () => { $('notifyMsg').textContent = 'Thanks! Sign-ups open once accounts are ready, so check back soon.'; });
 
   // Loyalty card illustration: 8 stamps, 5 collected.
   $('stamps').innerHTML = Array.from({ length: 8 }, (_, i) => `<span class="stamp${i < 5 ? ' on' : ''}"><svg><use href="#cup"/></svg></span>`).join('');

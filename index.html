@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coffee Finder</title>
 <meta name="claude:search" content="Coffee Finder is a café finder website for the Philippines. Visitors search for a café, city or town, tap area chips like Baguio or Cebu, and see café pins on an interactive map with directions. Clean white design with espresso brown type, coffee bean and cup line drawings, a loyalty stamp card for membership, and an optional dark roast mode.">
-<meta name="description" content="Find good coffee across the Philippines. Search cafés by city or town and explore them on a map.">
+<meta name="description" content="Find your next great cup anywhere in the Philippines. Search cafés by city or town, tap a pin, and go.">
 <script>
   // Apply the saved theme before the page paints, so it never flashes.
   try { var t = localStorage.getItem('cf-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -32,9 +32,9 @@
     <span class="brand-name">Coffee Finder</span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a class="hide-sm" href="#discover">Discover</a>
+    <a class="hide-sm" href="#discover">Explore</a>
     <a class="hide-sm" href="#how">How it works</a>
-    <a class="hide-sm" href="#membership">Membership</a>
+    <a class="hide-sm" href="#membership">Plus</a>
     <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light or dark roast">
       <svg class="sun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <svg class="moon" viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -46,13 +46,13 @@
 <main id="top">
   <section class="hero" id="find">
     <div class="hero-text">
-      <p class="kicker"><svg width="16" height="16" aria-hidden="true"><use href="#bean"/></svg> Freshly brewed across the Philippines</p>
-      <h1>Good coffee.<br><em>More places.</em></h1>
-      <p class="lede">Find a café around the corner, or plan your next coffee stop from Baguio to General Santos.</p>
+      <p class="kicker"><svg width="16" height="16" aria-hidden="true"><use href="#bean"/></svg> Kape, anywhere in the Philippines</p>
+      <h1>Find your<br><em>next great cup.</em></h1>
+      <p class="lede">Cafés worth the trip, from cool Baguio mornings to slow Davao afternoons. Search a city, tap a pin, and go.</p>
       <form class="search" id="searchForm" role="search">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="q" type="search" placeholder="Café, city or town" aria-label="Search for a café, city or town" autocomplete="off">
-        <button type="submit">Search</button>
+        <input id="q" type="search" placeholder="Search a café, city or town" aria-label="Search for a café, city or town" autocomplete="off">
+        <button type="submit">Find</button>
       </form>
       <div class="chips" id="quickChips">
         <button type="button" class="chip near" id="nearMe">
@@ -77,8 +77,8 @@
   <div class="beans" aria-hidden="true"><svg><use href="#bean"/></svg><svg><use href="#bean"/></svg><svg><use href="#bean"/></svg></div>
 
   <section class="band" id="discover">
-    <h2>Explore by area</h2>
-    <p class="hint">Choose an area to update the map. Tap a pin to see a café and get directions.</p>
+    <h2>Where are you headed?</h2>
+    <p class="hint">Pick a place and the map follows. Tap any café for hours, prices and directions.</p>
     <div class="chips areas" id="areaChips"></div>
     <div class="cards" id="cafeList"></div>
     <p class="sample-note">Preview only: these cafés are sample placeholders, not real listings.</p>
@@ -87,11 +87,11 @@
   <div class="beans" aria-hidden="true"><svg><use href="#bean"/></svg><svg><use href="#bean"/></svg><svg><use href="#bean"/></svg></div>
 
   <section class="band" id="how">
-    <h2>How it works</h2>
+    <h2>Three steps to your cup</h2>
     <ol class="steps">
-      <li><svg width="40" height="40" aria-hidden="true"><use href="#bean"/></svg><b>Search or pick an area</b><span>Type a café, city or town, or tap one of the areas we cover.</span></li>
-      <li><svg width="40" height="40" aria-hidden="true"><use href="#pin"/></svg><b>Browse the map</b><span>Every pin is a café. Tap one for its hours, price range and what it’s good for.</span></li>
-      <li><svg width="40" height="40" aria-hidden="true"><use href="#steam"/><use href="#cup"/></svg><b>Get your cup</b><span>Open directions in your maps app and enjoy.</span></li>
+      <li><svg width="40" height="40" aria-hidden="true"><use href="#bean"/></svg><b>Pick a place</b><span>Search a café or town, or tap “Near me” to see what’s close.</span></li>
+      <li><svg width="40" height="40" aria-hidden="true"><use href="#pin"/></svg><b>Tap a pin</b><span>Every pin is a café. See when it’s open, what it costs and what it’s known for.</span></li>
+      <li><svg width="40" height="40" aria-hidden="true"><use href="#steam"/><use href="#cup"/></svg><b>Go get coffee</b><span>One tap opens directions in your maps app. The rest is up to you and the barista.</span></li>
     </ol>
   </section>
 
@@ -99,21 +99,21 @@
 
   <section class="band member" id="membership">
     <div>
-      <h2>Membership</h2>
-      <p class="lede">Coffee Finder is free to use. <b>Coffee Finder Plus</b> is coming for regulars: save your favourite cafés, get member perks at partner cafés, and see new areas first.</p>
-      <button type="button" class="cta" id="notifyBtn">Notify me</button>
+      <h2>For the regulars</h2>
+      <p class="lede">Coffee Finder is free, always. <b>Coffee Finder Plus</b> is brewing: save your go-to cafés, collect stamps at partner shops, and be the first to know when we land in a new city.</p>
+      <button type="button" class="cta" id="notifyBtn">Tell me when it’s ready</button>
       <p class="small" id="notifyMsg" role="status"></p>
     </div>
     <div class="stamp-card" aria-label="Loyalty card illustration">
       <p class="stamp-title">Coffee Finder Plus <span>Loyalty card</span></p>
       <div class="stamps" id="stamps"></div>
-      <p class="stamp-foot">Collect stamps at partner cafés · coming soon</p>
+      <p class="stamp-foot">Every visit earns a stamp. Coming soon.</p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <span class="foot-brand"><svg width="22" height="22" aria-hidden="true"><use href="#cup"/></svg> © <span id="year"></span> Coffee Finder</span>
+  <span class="foot-brand"><svg width="22" height="22" aria-hidden="true"><use href="#cup"/></svg> © <span id="year"></span> Coffee Finder · Made for coffee lovers in the Philippines</span>
   <span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
 </footer>
 
